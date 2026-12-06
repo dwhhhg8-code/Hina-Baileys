@@ -810,7 +810,6 @@ export const normalizeMessageContent = (content: WAMessageContent | null | undef
 			message?.viewOnceMessageV2 ||
 			message?.viewOnceMessageV2Extension ||
 			message?.editedMessage ||
-			message?.albumMessage ||
 			message?.associatedChildMessage ||
 			message?.groupStatusMessage ||
 			message?.groupStatusMessageV2
@@ -858,12 +857,6 @@ export const extractMessageContent = (content: WAMessageContent | undefined | nu
 
 	if (content?.templateMessage?.fourRowTemplate) {
 		return extractFromTemplateMessage(content?.templateMessage?.fourRowTemplate)
-	}
-
-	// الرسالة المعدّلة بتيجي جوه protocolMessage.editedMessage — من غير كده النص بيضيع
-	const editedContent = content?.protocolMessage?.editedMessage
-	if (editedContent) {
-		return extractMessageContent(editedContent)
 	}
 
 	return content
